@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+Tema del sitio: Preservación de la vida marina
+
+INTERACCIONES IMPLEMENTADAS SIN JS
+1. Menú responsive con checkbox-hack.
+2. Modal sin JS usando :target.
+3. Navegación interna con scroll suave.
+4. Tarjetas con info adicional usando <details>.
+5. Carrusel CSS con radio buttons.
+6. Formulario HTML5 con validación nativa + mensaje de éxito con ancla #contacto-gracias.
+7. Animaciones CSS-only: hover, focus, microinteracciones, scroll-reveal simulada.
+8. Estados simulados (loading/success) descritos en comentarios.
+
+LIMITACIONES (Requerirían JS o backend en un proyecto real)
+- Envío real del formulario a un servidor.
+- Persistencia de estado dinámico.
+- Carga diferida real por Intersection Observer para scroll-reveal.
+- Conexiones a APIs para obtener datos dinámicos.
+
+También se recomienda incluir sitemap.xml y robots.txt, pero no se incluyen aquí por restricciones de entregables.
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sitio web sobre Preservación de la vida marina. Información, servicios, recursos y acciones para proteger nuestros océanos.">
+    <title>BlueLife — Preservación de la vida marina</title>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="BlueLife — Preservación de la vida marina">
+    <meta property="og:description" content="Acciones, servicios y recursos para proteger la vida marina.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1507525428034-b723cf961d3e">
+
+    <!-- Tipografías (permitido) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-topic="Preservación de la vida marina">
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="logo">
+        <!-- SVG Inline -->
+        <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="45" fill="#0077b6"/>
+            <path d="M20 50 Q50 20 80 50 Q50 80 20 50Z" fill="white"/>
+        </svg>
+        <span>BlueLife</span>
+    </div>
+
+    <!-- Checkbox Hack para menú mobile -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label"><span></span></label>
+
+    <nav class="nav">
+        <ul>
+            <li><a href="index.html" aria-current="page">Inicio</a></li>
+            <li><a href="about.html">Sobre</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Protegiendo la vida marina</h1>
+        <p>Sitio web sobre Preservación de la vida marina</p>
+        <a href="#modal-cta" class="btn btn-accent">Saber más</a>
+    </div>
+</section>
+
+<!-- Modal solo con CSS usando :target -->
+<div id="modal-cta" class="modal">
+    <div class="modal-content">
+        <a href="#" class="modal-close" aria-label="Cerrar">&times;</a>
+        <h2>¿Por qué proteger los océanos?</h2>
+        <p>Los océanos producen más del 50% del oxígeno del planeta y albergan millones de especies.</p>
+    </div>
+</div>
+
+<main>
+
+<!-- ===== SOBRE ===== -->
+<section id="sobre" class="section sobre">
+    <h2>Sobre nosotros</h2>
+    <div class="sobre-grid">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1469474968028-56623f02e42e" alt="Vida marina">
+        <p>
+            Somos una organización dedicada a la preservación de la vida marina. Educamos, investigamos y apoyamos proyectos 
+            para asegurar un futuro saludable para los océanos.
+        </p>
+    </div>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<section id="servicios" class="section servicios">
+    <h2>Servicios</h2>
+
+    <div class="servicios-grid">
+
+        <article class="card">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1501594907352-04cda38ebc29" alt="Educación oceánica">
+            <h3>Educación oceánica</h3>
+            <p>Charlas, cursos y materiales educativos.</p>
+
+            <!-- Más info con <details> -->
+            <details>
+                <summary>Más información</summary>
+                <p>Capacitaciones para escuelas, empresas y comunidades.</p>
+            </details>
+        </article>
+
+        <article class="card">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1523430410476-326d8f0a16d3" alt="Investigación">
+            <h3>Investigación</h3>
+            <p>Proyectos para el análisis de ecosistemas marinos.</p>
+            <details>
+                <summary>Más información</summary>
+                <p>Monitoreo de biodiversidad y evaluación de impacto ambiental.</p>
+            </details>
+        </article>
+
+        <article class="card">
+            <img loading="lazy" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Restauración">
+            <h3>Restauración oceánica</h3>
+            <p>Acciones para recuperar hábitats dañados.</p>
+            <details>
+                <summary>Más información</summary>
+                <p>Reforestación marina, limpieza de fondos y rescate de especies.</p>
+            </details>
+        </article>
+
+    </div>
+</section>
+
+<!-- ===== TESTIMONIOS ===== -->
+<section id="testimonios" class="section testimonios">
+    <h2>Testimonios</h2>
+
+    <!-- Carrusel CSS con radios -->
+    <div class="carousel">
+
+        <input type="radio" name="carousel" id="t1" checked>
+        <input type="radio" name="carousel" id="t2">
+        <input type="radio" name="carousel" id="t3">
+
+        <div class="slides">
+            <div class="slide">
+                <p>"Gracias a BlueLife aprendí sobre la importancia de cuidar los océanos." — Ana</p>
+            </div>
+            <div class="slide">
+                <p>"Su trabajo de investigación es fundamental para proteger la biodiversidad." — Luis</p>
+            </div>
+            <div class="slide">
+                <p>"Participé en un voluntariado y fue una experiencia transformadora." — Marta</p>
+            </div>
+        </div>
+
+        <div class="carousel-nav">
+            <label for="t1"></label>
+            <label for="t2"></label>
+            <label for="t3"></label>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto" class="section contacto">
+    <h2>Contacto</h2>
+
+    <!-- El form apunta a un ancla para simular "éxito" -->
+    <!-- Comentario: En un sistema real, el manejo del envío necesitaría JS o backend -->
+    <form action="#contacto-gracias" method="get" class="contact-form">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" required></textarea>
+
+        <button type="submit" class="btn btn-primary">Enviar</button>
+    </form>
+
+    <!-- Mensaje de éxito usando :target -->
+    <div id="contacto-gracias" class="gracias">
+        <p>¡Gracias! Tu mensaje ha sido enviado (simulado con HTML/CSS).</p>
+        <a href="#" class="btn btn-accent">Cerrar</a>
+    </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <p>© 2025 BlueLife — Preservación de la vida marina</p>
+    <nav>
+        <a href="#">Aviso de privacidad</a>
+        <a href="#">Términos</a>
+        <a href="#">Contacto</a>
+    </nav>
+</footer>
+
+</body>
+</html>

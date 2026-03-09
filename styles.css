@@ -1,0 +1,361 @@
+/* ============================================================
+   BlueLife — Preservación de la vida marina
+   Estructura:
+   1. Variables
+   2. Reset & tipografías
+   3. Layout global
+   4. Header y navegación responsive
+   5. Hero
+   6. Secciones (Sobre, Servicios, Testimonios, Contacto)
+   7. Modal CSS-only
+   8. Tarjetas y componentes
+   9. Carrusel CSS
+   10. Footer
+   11. Accesibilidad y prefers-reduced-motion
+   ============================================================ */
+
+/* =========================
+   1. VARIABLES
+   ========================= */
+:root {
+    --color-primario: #0077b6;
+    --color-secundario: #023e8a;
+    --color-acento: #00b4d8;
+    --color-bg: #f5f8fa;
+    --color-texto: #1a1a1a;
+    --color-foco: #ffdd33;
+
+    --font-base: "Inter", sans-serif;
+}
+
+/* =========================
+   2. RESET
+   ========================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-base);
+    background: var(--color-bg);
+    color: var(--color-texto);
+    scroll-behavior: smooth;
+    line-height: 1.6;
+}
+
+/* =========================
+   3. LAYOUT GLOBAL
+   ========================= */
+.section {
+    padding: 4rem 1.5rem;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   4. HEADER
+   ========================= */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 700;
+    color: var(--color-secundario);
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav a {
+    color: var(--color-secundario);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Active link */
+[aria-current="page"] {
+    border-bottom: 2px solid var(--color-acento);
+}
+
+/* Mobile menu */
+.nav-toggle {
+    display: none;
+}
+
+.nav-toggle-label {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .nav-toggle-label {
+        display: block;
+        cursor: pointer;
+    }
+
+    .nav ul {
+        display: none;
+        position: absolute;
+        right: 1rem;
+        top: 60px;
+        background: white;
+        padding: 1rem 2rem;
+        flex-direction: column;
+        border: 1px solid #ddd;
+    }
+
+    .nav-toggle:checked + .nav-toggle-label + .nav ul {
+        display: flex;
+    }
+}
+
+/* =========================
+   5. HERO
+   ========================= */
+.hero {
+    background: url("https://images.unsplash.com/photo-1474511013351-7d5c2d0b0e37") center/cover no-repeat;
+    padding: 8rem 1.5rem;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+}
+
+.btn {
+    padding: .75rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 1rem;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--color-secundario);
+    color: white;
+}
+
+.btn-accent {
+    background: var(--color-acento);
+    color: white;
+}
+
+.btn:hover,
+.btn:focus {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   6. SOBRE
+   ========================= */
+.sobre-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .sobre-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =========================
+   7. SERVICIOS
+   ========================= */
+.servicios-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .servicios-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* =========================
+   8. TARJETAS
+   ========================= */
+.card {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    transition: 0.3s;
+    border: 1px solid #eee;
+}
+
+.card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-4px);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+/* =========================
+   9. CARRUSEL CSS-ONLY
+   ========================= */
+.carousel {
+    position: relative;
+    text-align: center;
+}
+
+.carousel input {
+    display: none;
+}
+
+.slides {
+    overflow: hidden;
+    height: 120px;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    transition: .6s;
+}
+
+#t1:checked ~ .slides .slide:nth-child(1),
+#t2:checked ~ .slides .slide:nth-child(2),
+#t3:checked ~ .slides .slide:nth-child(3) {
+    opacity: 1;
+    position: relative;
+}
+
+.carousel-nav {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+}
+
+.carousel-nav label {
+    width: 12px;
+    height: 12px;
+    background: #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+#t1:checked ~ .carousel-nav label:nth-child(1),
+#t2:checked ~ .carousel-nav label:nth-child(2),
+#t3:checked ~ .carousel-nav label:nth-child(3) {
+    background: var(--color-acento);
+}
+
+/* =========================
+   10. CONTACTO
+   ========================= */
+.contact-form {
+    display: grid;
+    gap: 1rem;
+    max-width: 500px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: .75rem;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.gracias {
+    display: none;
+    margin-top: 2rem;
+    padding: 1rem;
+    background: #d1f7e8;
+    border-radius: 6px;
+}
+
+#contacto-gracias:target {
+    display: block;
+}
+
+/* =========================
+   11. MODAL CSS
+   ========================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+#modal-cta:target {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    max-width: 500px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    right: .5rem;
+    top: .5rem;
+    font-size: 2rem;
+    text-decoration: none;
+    color: var(--color-secundario);
+}
+
+/* =========================
+   12. FOOTER
+   ========================= */
+.footer {
+    padding: 2rem;
+    text-align: center;
+    background: var(--color-secundario);
+    color: white;
+}
+
+.footer a {
+    color: #caf0f8;
+    margin: 0 .5rem;
+}
+
+/* =========================
+   13. ACCESIBILIDAD
+   ========================= */
+:focus {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 3px;
+}
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
